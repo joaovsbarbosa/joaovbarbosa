@@ -1,10 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf5ee;
-  --foreground: #2b2420;
-  --accent: #b5592f;
-  --accent-soft: #e7d8c4;
+  --background: #ffffff;
+  --foreground: #000000;
+  --accent: #2d8ce9;
+  --accent-soft: #d49a8d;
+  --accent-warm: #ff8e2e;
+  --accent-pink: #fb3b5b;
   --card: #ffffff;
 }
 
@@ -13,6 +15,8 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-accent-warm: var(--accent-warm);
+  --color-accent-pink: var(--accent-pink);
   --color-card: var(--card);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);

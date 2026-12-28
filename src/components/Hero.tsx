@@ -12,7 +12,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="text-sm font-semibold uppercase tracking-[0.2em] text-accent"
+        className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-warm"
       >
         {siteConfig.eventTitle}
       </motion.p>

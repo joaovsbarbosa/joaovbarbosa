@@ -86,8 +86,8 @@ export default async function PresentesPage() {
                     <span
                       className={`mt-auto inline-flex w-fit rounded-full px-3 py-1 text-xs font-semibold ${
                         disponivel
-                          ? "bg-accent-soft text-accent"
-                          : "bg-foreground/10 text-foreground/50"
+                          ? "bg-accent/10 text-accent"
+                          : "bg-accent-pink/10 text-accent-pink"
                       }`}
                     >
                       {disponivel ? "Disponível" : "Escolhido"}
