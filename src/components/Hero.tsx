@@ -30,16 +30,25 @@ export default function Hero() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.3 }}
-        className="mt-6 inline-flex items-center rounded-full bg-accent px-5 py-2.5 text-base font-semibold text-white shadow-sm sm:text-lg"
+        className="mt-7 flex flex-col items-center gap-2"
       >
-        {siteConfig.eventDate}
+        <div className="flex items-center gap-3">
+          <span className="h-px w-8 bg-accent/40" />
+          <span className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">
+            Quando
+          </span>
+          <span className="h-px w-8 bg-accent/40" />
+        </div>
+        <span className="font-display text-3xl italic text-accent sm:text-4xl">
+          {siteConfig.eventDate}
+        </span>
       </motion.div>
 
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.7, delay: 0.45 }}
-        className="mt-3 text-sm text-foreground/60"
+        className="mt-4 text-sm text-foreground/60"
       >
         {siteConfig.eventAddress}
       </motion.p>
