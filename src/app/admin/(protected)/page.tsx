@@ -10,19 +10,27 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
-  const [pendingMoneyGifts, items, confirmedTotal] = await Promise.all([
-    prisma.moneyGift.findMany({
-      where: { status: "PENDENTE", method: "PIX_MANUAL" },
-      orderBy: { createdAt: "asc" },
-    }),
-    prisma.giftItem.findMany({ orderBy: { name: "asc" } }),
-    prisma.moneyGift.aggregate({
-      where: { status: "CONFIRMADO" },
-      _sum: { amount: true },
-    }),
-  ]);
+  const [pendingMoneyGifts, items, confirmedTotal, attendanceFromItems, moneyGifts] =
+    await Promise.all([
+      prisma.moneyGift.findMany({
+        where: { status: "PENDENTE", method: "PIX_MANUAL" },
+        orderBy: { createdAt: "asc" },
+      }),
+      prisma.giftItem.findMany({ orderBy: { name: "asc" } }),
+      prisma.moneyGift.aggregate({
+        where: { status: "CONFIRMADO" },
+        _sum: { amount: true },
+      }),
+      prisma.attendanceConfirmation.findMany({ orderBy: { createdAt: "asc" } }),
+      prisma.moneyGift.findMany({ orderBy: { createdAt: "asc" } }),
+    ]);
 
   const totalArrecadado = confirmedTotal._sum.amount ?? 0;
+
+  const presenca = [
+    ...attendanceFromItems.map((a) => ({ name: a.guestName, createdAt: a.createdAt })),
+    ...moneyGifts.map((m) => ({ name: m.guestName, createdAt: m.createdAt })),
+  ].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
 
   return (
     <div className="flex flex-col gap-10">
@@ -31,6 +39,29 @@ export default async function AdminDashboard() {
         <p className="font-display text-3xl italic text-foreground">
           {formatBRL(totalArrecadado)}
         </p>
+      </section>
+
+      <section>
+        <h2 className="mb-3 font-display text-xl italic text-foreground">
+          Lista de presença ({presenca.length})
+        </h2>
+        <p className="mb-3 text-sm text-foreground/60">
+          Nomes de quem reservou um item ou contribuiu com algum valor — sem
+          mostrar qual presente cada um escolheu.
+        </p>
+        {presenca.length === 0 && (
+          <p className="text-sm text-foreground/50">Ninguém confirmou ainda.</p>
+        )}
+        <ul className="flex flex-col gap-2">
+          {presenca.map((p, i) => (
+            <li
+              key={i}
+              className="rounded-xl bg-card px-4 py-3 text-sm font-medium text-foreground shadow-sm ring-1 ring-black/5"
+            >
+              {p.name}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section>

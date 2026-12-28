@@ -3,9 +3,12 @@ import { prisma } from "@/lib/prisma";
 
 export async function POST(req: NextRequest) {
   const body = await req.json();
-  const { giftItemId } = body as { giftItemId?: string };
+  const { giftItemId, guestName } = body as {
+    giftItemId?: string;
+    guestName?: string;
+  };
 
-  if (!giftItemId) {
+  if (!giftItemId || !guestName?.trim()) {
     return NextResponse.json({ error: "Dados incompletos" }, { status: 400 });
   }
 
@@ -20,6 +23,12 @@ export async function POST(req: NextRequest) {
       { status: 409 },
     );
   }
+
+  // Guardado à parte, sem nenhuma referência ao item: confirma que a pessoa
+  // vem na festa, mas não revela pro anfitrião qual presente ela escolheu.
+  await prisma.attendanceConfirmation.create({
+    data: { guestName: guestName.trim() },
+  });
 
   return NextResponse.json({ ok: true });
 }

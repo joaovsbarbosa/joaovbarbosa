@@ -17,7 +17,9 @@ export default function PixContributionPage() {
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-foreground/70">
         Prefere me ajudar com o valor que achar melhor, sem escolher um item
-        específico? Fica à vontade!
+        específico? Vai me ajudar numa vaquinha geral — sofá novo, contas,
+        esses perrengues normais de quem acabou de se mudar 😄 Fica à
+        vontade!
       </p>
 
       <MoneyGiftForm
