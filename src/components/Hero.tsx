@@ -52,6 +52,32 @@ export default function Hero() {
       >
         {siteConfig.eventAddress}
       </motion.p>
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1, y: [0, 8, 0] }}
+        transition={{
+          opacity: { duration: 0.7, delay: 0.8 },
+          y: { duration: 1.6, repeat: Infinity, ease: "easeInOut", delay: 0.8 },
+        }}
+        className="absolute bottom-8 flex flex-col items-center gap-1 text-foreground/40"
+      >
+        <span className="text-[11px] font-semibold uppercase tracking-[0.2em]">
+          Role pra ver
+        </span>
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </motion.div>
     </section>
   );
 }
