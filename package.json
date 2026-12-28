@@ -9,7 +9,8 @@
     "lint": "eslint",
     "postinstall": "prisma generate",
     "db:seed": "tsx prisma/seed.ts",
-    "db:migrate:remote": "node scripts/migrate-remote.mjs"
+    "db:migrate:remote": "node scripts/migrate-remote.mjs",
+    "db:reset-guests": "tsx scripts/reset-guests.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

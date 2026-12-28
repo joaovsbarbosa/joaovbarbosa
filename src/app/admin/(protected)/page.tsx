@@ -1,21 +1,12 @@
 import { prisma } from "@/lib/prisma";
 import { formatBRL } from "@/lib/format";
-import {
-  confirmMoneyGift,
-  resetItemToAvailable,
-  addGiftItem,
-  deleteGiftItem,
-} from "./actions";
+import { resetItemToAvailable, addGiftItem, deleteGiftItem } from "./actions";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminDashboard() {
-  const [pendingMoneyGifts, items, confirmedTotal, attendanceFromItems, moneyGifts] =
+  const [items, confirmedTotal, attendanceFromItems, moneyGifts] =
     await Promise.all([
-      prisma.moneyGift.findMany({
-        where: { status: "PENDENTE", method: "PIX_MANUAL" },
-        orderBy: { createdAt: "asc" },
-      }),
       prisma.giftItem.findMany({ orderBy: { name: "asc" } }),
       prisma.moneyGift.aggregate({
         where: { status: "CONFIRMADO" },
@@ -59,35 +50,6 @@ export default async function AdminDashboard() {
               className="rounded-xl bg-card px-4 py-3 text-sm font-medium text-foreground shadow-sm ring-1 ring-black/5"
             >
               {p.name}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section>
-        <h2 className="mb-3 font-display text-xl italic text-foreground">
-          Pagamentos Pix pendentes
-        </h2>
-        {pendingMoneyGifts.length === 0 && (
-          <p className="text-sm text-foreground/50">Nenhum pendente.</p>
-        )}
-        <ul className="flex flex-col gap-3">
-          {pendingMoneyGifts.map((m) => (
-            <li
-              key={m.id}
-              className="flex items-center justify-between gap-3 rounded-xl bg-card p-4 shadow-sm ring-1 ring-black/5"
-            >
-              <div className="min-w-0">
-                <p className="truncate font-medium text-foreground">
-                  {m.guestName}
-                </p>
-                <p className="text-sm text-foreground/60">{formatBRL(m.amount)}</p>
-              </div>
-              <form action={confirmMoneyGift.bind(null, m.id)}>
-                <button className="shrink-0 rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white">
-                  Confirmar
-                </button>
-              </form>
             </li>
           ))}
         </ul>

@@ -12,14 +12,6 @@ export async function logout() {
   redirect("/admin/login");
 }
 
-export async function confirmMoneyGift(moneyGiftId: string) {
-  await prisma.moneyGift.update({
-    where: { id: moneyGiftId },
-    data: { status: "CONFIRMADO" },
-  });
-  revalidatePath("/admin");
-}
-
 export async function resetItemToAvailable(giftItemId: string) {
   await prisma.giftItem.update({
     where: { id: giftItemId },

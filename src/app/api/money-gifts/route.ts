@@ -23,7 +23,15 @@ export async function POST(req: NextRequest) {
   }
 
   const moneyGift = await prisma.moneyGift.create({
-    data: { guestName, guestContact, method, amount },
+    data: {
+      guestName,
+      guestContact,
+      method,
+      amount,
+      // Pix manual não tem verificação automática — conta como confirmado
+      // assim que a pessoa diz que vai contribuir.
+      status: method === "PIX_MANUAL" ? "CONFIRMADO" : "PENDENTE",
+    },
   });
 
   if (method === "PIX_MANUAL") {
