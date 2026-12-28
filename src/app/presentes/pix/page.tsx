@@ -16,10 +16,9 @@ export default function PixContributionPage() {
         Contribuir com um valor
       </h1>
       <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-        Prefere me ajudar com o valor que achar melhor, sem escolher um item
-        específico? Vai me ajudar numa vaquinha geral — sofá novo, contas,
-        esses perrengues normais de quem acabou de se mudar 😄 Fica à
-        vontade!
+        Vai me ajudar numa vaquinha geral pra eu comprar um sofá novo,
+        tapete, pagar contas, esses perrengues normais de quem acabou de se
+        mudar 😄
       </p>
 
       <MoneyGiftForm
