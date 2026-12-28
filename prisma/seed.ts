@@ -33,17 +33,6 @@ const items = [
     referenceUrl: null,
   },
   {
-    name: "Kit de potes de vidro",
-    description: "Herméticos",
-    referenceUrl: null,
-  },
-  {
-    name: "Escorredor de louça",
-    description: "Tramontina Plurale, 9 pratos, com porta-talheres",
-    referenceUrl:
-      "https://www.magazineluiza.com.br/escorredor-de-louca-tramontina-plurale-grafite-e-inox-9-pratos-com-porta-talheres/p/241218700/ud/espt/",
-  },
-  {
     name: "Faqueiro",
     description: "Tramontina Polywood, 24 peças",
     referenceUrl:
@@ -60,22 +49,6 @@ const items = [
     description: "Duralex Diamante, 6 peças",
     referenceUrl:
       "https://www.mercadolivre.com.br/jogo-c-6-pratos-fundo-duralex-diamante-transparente-nadir/p/MLB22636733",
-  },
-  {
-    name: "Jogo de chá e jantar",
-    description: "Oxford Donna Colb, 20 peças",
-    referenceUrl: "https://www.oxfordporcelanas.com.br/donna-colb-jantar-20pcs/p?idsku=60603390",
-  },
-  {
-    name: "Kit de copos de vidro",
-    description: null,
-    referenceUrl: null,
-  },
-  {
-    name: "Panela de pressão elétrica",
-    description: "Philips Walita Daily",
-    referenceUrl:
-      "https://www.mercadolivre.com.br/panela-de-presso-eletrica-walita-daily-philips-ri3103-metal-cor-pretoprata-frequncia-60-hz/p/MLB15508470",
   },
 ];
 

@@ -2,7 +2,7 @@
 export const siteConfig = {
   hostNames: "João Barbosa",
   eventTitle: "Open House",
-  eventDate: "Data a definir",
+  eventDate: "17 de janeiro de 2027, às 13h",
   eventAddress: "Av. Prof. Francisco Morato, 2802 - Conexão Morato",
   introText:
     "Depois de muitos meses de obra, o apê finalmente ficou pronto! Quero comemorar essa conquista com vocês.",
