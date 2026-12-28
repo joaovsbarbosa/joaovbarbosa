@@ -37,13 +37,10 @@ export default async function PresentesPage() {
             <li key={voucher.amount}>
               <Link
                 href={`/presentes/vale/${voucher.amount}`}
-                className="flex h-full flex-col rounded-2xl bg-card p-4 shadow-sm ring-1 ring-black/5 transition-transform active:scale-95"
+                className="flex h-full items-center justify-center rounded-2xl bg-card p-4 shadow-sm ring-1 ring-black/5 transition-transform active:scale-95"
               >
                 <span className="font-display text-2xl italic text-accent">
                   {formatBRL(voucher.amount)}
-                </span>
-                <span className="mt-1 text-xs leading-snug text-foreground/60">
-                  Ajuda a comprar {voucher.examples}
                 </span>
               </Link>
             </li>
