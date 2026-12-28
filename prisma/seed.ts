@@ -45,12 +45,6 @@ const items = [
       "https://www.mercadolivre.com.br/tramontina-jogo-de-facas-plenus-com-6-pecas-em-aco-inox-e-suporte-de-madeira/p/MLB27490685",
   },
   {
-    name: "Kit de pratos de vidro",
-    description: "Duralex Diamante, 6 peças",
-    referenceUrl:
-      "https://www.mercadolivre.com.br/jogo-c-6-pratos-fundo-duralex-diamante-transparente-nadir/p/MLB22636733",
-  },
-  {
     name: "Kit de pratos fundos",
     description: "Donna Lola Oxford, cerâmica, 22cm, 6 peças",
     referenceUrl:
@@ -81,16 +75,16 @@ const items = [
       "https://www.mercadolivre.com.br/toalha-de-mesa-quadrada-4-lugares-azevinho-cinza-u/p/MLB61714885",
   },
   {
-    name: "Jogo de lençol queen",
+    name: "Jogo de lençol queen branco",
     description: "Buddemeyer Cotton Essential, branco",
     referenceUrl:
       "https://www.mercadolivre.com.br/jogo-de-cama-queen-buddemeyer-cotton-essential-cor-branco/p/MLB47170095",
   },
   {
-    name: "Jogo de lençol king",
-    description: "Verona Percal, 300 fios, bordado, cinza",
+    name: "Jogo de lençol queen fendi",
+    description: "Turim Percal, 300 fios, bordado, fendi",
     referenceUrl:
-      "https://www.mercadolivre.com.br/jogo-de-lencol-cama-king-4-pecas-300-fios-bordado-verona-percal-cinza/p/MLB67154974",
+      "https://www.mercadolivre.com.br/jogo-de-lencol-cama-queen-4-pecas-300-fios-bordado-turim-percal-fendi/p/MLB65313585",
   },
   {
     name: "Jogo de toalhas",

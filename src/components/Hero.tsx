@@ -27,14 +27,22 @@ export default function Hero() {
       </motion.h1>
 
       <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.3 }}
+        className="mt-6 inline-flex items-center rounded-full bg-accent px-5 py-2.5 text-base font-semibold text-white shadow-sm sm:text-lg"
+      >
+        {siteConfig.eventDate}
+      </motion.div>
+
+      <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.7, delay: 0.3 }}
-        className="mt-5 flex flex-col gap-1 text-sm text-foreground/60"
+        transition={{ duration: 0.7, delay: 0.45 }}
+        className="mt-3 text-sm text-foreground/60"
       >
-        <span>{siteConfig.eventDate}</span>
-        <span>{siteConfig.eventAddress}</span>
-      </motion.div>
+        {siteConfig.eventAddress}
+      </motion.p>
     </section>
   );
 }
